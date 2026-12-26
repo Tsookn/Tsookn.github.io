@@ -350,6 +350,12 @@
         .platform { margin: 6px 0 26px; }
         .platform-title { text-align: center; font-size: 1.6em; color: #f0c040; margin: 26px 0 16px; }
         .shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+        /* iPad picture first, in the same height as the iPhone pictures (flex-grow = picture proportions); on phones it stays last */
+        @media (min-width: 769px) {
+            .shots.with-ipad { display: flex; }
+            .shots.with-ipad .screenshot { flex: 0.4614 1 0; min-width: 0; }
+            .shots.with-ipad .screenshot.ipad { flex-grow: 0.6985; order: -1; }
+        }
         .gallery-link {
             display: block; max-width: 360px; margin: 16px auto 0;
             text-align: center; color: #f0c040;
@@ -435,12 +441,13 @@
         <div class="platforms">
             <div class="platform" data-os="ios">
                 <h2 class="platform-title">iOS</h2>
-                <div class="shots">
+                <div class="shots with-ipad">
                     <div class="screenshot"><img src="images/screenshot1.png" alt="Month View" loading="lazy"><p>Month</p></div>
                     <div class="screenshot"><img src="images/screenshot2.png" alt="Month View" loading="lazy"><p>Month</p></div>
                     <div class="screenshot"><img src="images/screenshot3.png" alt="Week View" loading="lazy"><p>Week</p></div>
                     <div class="screenshot"><img src="images/screenshot4.png" alt="Day View" loading="lazy"><p>Day</p></div>
                     <div class="screenshot"><img src="images/screenshot7.png" alt="Reminders View" loading="lazy"><p>Reminders</p></div>
+                    <div class="screenshot ipad"><img src="images/ipad_v4_combined_month.png" alt="iPad - week, day and month on one screen" loading="lazy"><p>iPad · Week + Day + Month</p></div>
                 </div>
                 <a class="gallery-link" onclick="openGallery('ios')">See all iPhone &amp; iPad screenshots →</a>
             </div>
